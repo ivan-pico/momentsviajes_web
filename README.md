@@ -50,5 +50,5 @@ Las imágenes las prepara aparte; deben existir con estas rutas exactas:
 ## Pendiente de completar
 
 - **Email de contacto**: constante `CONTACT_EMAIL` al inicio de `js/main.js` (valor provisional `hola@momentsviajes.com`, **pendiente de confirmar**). Es el único sitio donde está definido.
-- **Datos del titular** (bloque único en `politica-privacidad.html`, marcados en amarillo): `[NOMBRE DEL TITULAR]`, `[NIF]`, `[DIRECCIÓN]`, `[EMAIL]`. Revisar también la política por si hay que ajustarla al tratamiento real de datos.
+- **Datos del titular** (`politica-privacidad.html`): ya rellenados. Revisar también la política por si hay que ajustarla al tratamiento real de datos.
 - Si se añaden cookies, analítica o contenido incrustado en el futuro, actualizar la política de cookies y añadir un banner de consentimiento.
