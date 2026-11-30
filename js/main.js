@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  // Único punto donde se define el email de contacto. PENDIENTE DE CONFIRMAR.
-  var CONTACT_EMAIL = "hola@momentsviajes.com";
+  // Único punto donde se define el email de contacto.
+  var CONTACT_EMAIL = "momentsviajes@gmail.com";
 
   var root = document.documentElement;
   root.classList.add("js");
