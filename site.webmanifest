@@ -1,0 +1,19 @@
+{
+  "name": "Moments Viajes",
+  "short_name": "Moments",
+  "description": "Travel planner: planificamos tu viaje a medida.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F6EFE6",
+  "theme_color": "#2F4A43",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
