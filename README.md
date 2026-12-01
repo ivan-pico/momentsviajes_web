@@ -16,7 +16,7 @@ js/main.js                 Único JS (menú móvil, animaciones, formulario mail
 fonts/                     Fraunces, Inter y Caveat en woff2 + licencias OFL
 img/                       Imágenes del sitio (hero, planificacion, guia, acompanamiento, og-image.jpg, logo.svg)
 img/blog/                  Fotos 4:5 de las entradas (01-kioto.webp ... 07-bali.webp)
-favicon.svg, site.webmanifest, sitemap.xml, robots.txt, CNAME
+favicon.svg/.ico/-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest, sitemap.xml, robots.txt, CNAME
 scripts/set-domain.sh      Cambia el dominio en todo el sitio
 ```
 
@@ -46,6 +46,28 @@ Las imágenes las prepara aparte; deben existir con estas rutas exactas:
 - `img/hero.webp`, `img/planificacion.webp`, `img/guia.webp`, `img/acompanamiento.webp` (3:2, 1920 px de ancho)
 - `img/blog/01-kioto.webp` ... `img/blog/07-bali.webp` (4:5 vertical, 1600 px de ancho)
 - `img/og-image.jpg` (1200x630)
+- Variantes responsive generadas con `magick` (se mantienen los originales): blog `NN-slug-480/800/1200.webp`; sitio `nombre-800/1280.webp` (el original de 1920 px es la versión grande)
+- `img/og/<slug>.jpg`: 1200x630 por entrada, recortadas desde las fotos del blog
+
+## SEO
+
+Lo que ya está hecho:
+
+- Titles (50-60 car.) y meta descriptions únicos por página, con palabras clave de destino y de servicio (travel planner, viaje a medida, guía personalizada).
+- `canonical` autorreferenciado, `robots` (`index,follow,max-image-preview:large`; `noindex` en la 404), `referrer`, `theme-color`, Open Graph (`article:*` en entradas) y Twitter Card con imagen propia por entrada.
+- JSON-LD: `ProfessionalService` (logo, `sameAs`, `contactPoint`), `WebSite`, `FAQPage` (idéntico a las FAQ visibles), `Blog` con `blogPost`, `BlogPosting` por entrada y `BreadcrumbList`. Al editar las FAQ de `index.html`, actualiza también su JSON-LD.
+- Rendimiento: `srcset`/`sizes`, `width`/`height` (sin CLS), `loading="lazy"` salvo hero y foto principal de cada entrada (con `preload` y `fetchpriority="high"`), fuentes con `preload` y `font-display:swap`, fuente de reserva con métricas ajustadas para Inter.
+- `sitemap.xml` con `lastmod` e imágenes (actualizar `lastmod` al modificar una página) y `robots.txt` con `Sitemap`.
+- Enlazado interno: migas de pan visibles, entradas relacionadas y enlaces a "cómo funciona" y contacto desde cada entrada.
+- Iconos (ico, svg, png, apple-touch-icon) y `site.webmanifest` con iconos 192/512.
+
+Manual (no se puede hacer desde el código):
+
+- Dar de alta y verificar la propiedad en Google Search Console y Bing Webmaster Tools, y enviar `sitemap.xml`.
+- Crear/optimizar el perfil de empresa de Google (Business Profile) si procede.
+- Enlazar la web desde la bio de Instagram y desde otros sitios propios; conseguir menciones externas.
+- Publicar contenido nuevo con regularidad (una entrada nueva debe añadirse al blog, a `sitemap.xml` y al JSON-LD de `blog/index.html`).
+- Si se añade analítica o terceros, actualizar la política de cookies.
 
 ## Pendiente de completar
 
